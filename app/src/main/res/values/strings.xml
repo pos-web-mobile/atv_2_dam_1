@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">MarcianoApp</string>
+    <string name="main_title">Olá, eu sou o Robô Marciano\nVocê pode me perguntar qualquer coisa.\nDigite a sua mensagem abaixo:</string>
+    <string name="send">Enviar</string>
+    <string name="message_hint">Olá, MARCIANO!</string>
+    <string name="robot_illustration_desc">Ilustração do Robô Marciano</string>
+    <string name="view_history">Ver Histórico</string>
+    <string name="history_title">Histórico de Comandos</string>
+    <string name="back">Voltar</string>
+    <string name="robot_says">O Marciano diz:</string>
+    <string name="math_title">Operação Matemática</string>
+    <string name="calculate">Calcular</string>
+    <string name="num1_hint">Número 1</string>
+    <string name="num2_hint">Número 2</string>
+</resources>
