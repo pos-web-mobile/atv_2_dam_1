@@ -1,9 +1,5 @@
 package com.example.marcianoapp
 
-fun interface MarcianoInterface {
-    fun agir(): String
-}
-
 open class Marciano() {
     val pergunta = "Certamente"
     val grito = "Opa! Calma aí!"
@@ -35,23 +31,20 @@ open class Marciano() {
 open class MarcianoAvancado(): Marciano() {
     open fun responda(comando: String, oper1: Double? = null, oper2: Double? = null): String {
         if (oper1 != null && oper2 != null) {
-            val res = when(comando.lowercase()) {
-                "some" -> oper1 + oper2
-                "subtraia" -> oper1 - oper2
-                "multiplique" -> oper1 * oper2
-                "divida" -> if (oper2 != 0.0) oper1 / oper2 else "Não divida por zero"
-                else -> "Ou não"
+            val cmd = comando.lowercase()
+            val res = when {
+                cmd.contains("some") || cmd.contains("somar") -> "${oper1 + oper2}"
+                cmd.contains("subtraia") || cmd.contains("subtrair") -> "${oper1 - oper2}"
+                cmd.contains("multiplique") || cmd.contains("multiplicar") -> "${oper1 * oper2}"
+                cmd.contains("divida") || cmd.contains("dividir") -> if (oper2 != 0.0) "${oper1 / oper2}" else "Não divida por zero"
+                else -> null
             }
-            return "Essa eu sei. $res"
+            return if (res != null) {
+                if (res == "Gira para a esquerda!") "É pra já!\n$res" else "Essa eu sei. $res"
+            } else {
+                super.responda(comando)
+            }
         }
-        else return super.responda(comando)
-    }
-}
-
-open class MarcianoPremium(val acao: MarcianoInterface): MarcianoAvancado() {
-    override fun responda(comando: String): String {
-        return if (comando.lowercase() == "agir") {
-            "É pra já!\n${acao.agir()}"
-        } else super.responda(comando)
+        return super.responda(comando)
     }
 }

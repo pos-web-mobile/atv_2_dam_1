@@ -13,9 +13,7 @@ class ResponseActivity : AppCompatActivity() {
         val message = intent.getStringExtra("EXTRA_MESSAGE") ?: ""
         val isMath = intent.getBooleanExtra("IS_MATH", false)
         
-        val marciano = MarcianoPremium {
-            "Gira para a direita!"
-        }
+        val marciano = MarcianoAvancado()
         
         val response = if (isMath) {
             val num1 = intent.getDoubleExtra("EXTRA_NUM1", 0.0)

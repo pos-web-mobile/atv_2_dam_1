@@ -26,11 +26,14 @@ class HistoryActivity : AppCompatActivity() {
             HistoryManager.addCommand(selectedCommand)
             adapter.notifyDataSetChanged()
 
-            val mathOps = listOf("some", "subtraia", "multiplique", "divida")
+            val mathOps = listOf("some", "somar", "subtraia", "subtrair", "multiplique", "multiplicar", "divida", "dividir", "agir")
             
-            if (selectedCommand.lowercase() in mathOps) {
+            val isMathOperation = mathOps.any { selectedCommand.lowercase().contains(it) }
+
+            if (isMathOperation) {
+                val operation = mathOps.find { selectedCommand.lowercase().contains(it) } ?: selectedCommand
                 val intent = Intent(this, MathActivity::class.java).apply {
-                    putExtra("EXTRA_OPERATION", selectedCommand)
+                    putExtra("EXTRA_OPERATION", operation)
                 }
                 startActivity(intent)
             } else {

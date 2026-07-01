@@ -29,11 +29,14 @@ class MainActivity : AppCompatActivity() {
 
             HistoryManager.addCommand(message)
             
-            val mathOps = listOf("some", "subtraia", "multiplique", "divida")
+            val mathOps = listOf("some", "somar", "subtraia", "subtrair", "multiplique", "multiplicar", "divida", "dividir", "agir")
             
-            if (message.lowercase() in mathOps) {
+            val isMathOperation = mathOps.any { message.lowercase().contains(it) }
+
+            if (isMathOperation) {
+                val operation = mathOps.find { message.lowercase().contains(it) } ?: message
                 val intent = Intent(this, MathActivity::class.java).apply {
-                    putExtra("EXTRA_OPERATION", message)
+                    putExtra("EXTRA_OPERATION", operation)
                 }
                 startActivity(intent)
             } else {
